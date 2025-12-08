@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Default Suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="AutomationTesingOne(failed)">
+    <classes>
+      <class name="SearchValidationTest">
+        <methods>
+          <include name="beforeMethod"/>
+          <include name="testSearchForInvalidKeyword"/>
+          <include name="testCaseInsensitiveSearch"/>
+          <include name="testBoundarySearchInputs"/>
+          <include name="testSuccessfulSearch"/>
+          <include name="afterMethod"/>
+          <include name="testSearchWithSpecialCharacters"/>
+        </methods>
+      </class> <!-- SearchValidationTest -->
+      <class name="CartIntegrityTest">
+        <methods>
+          <include name="beforeMethod"/>
+          <include name="testUpdateQuantityAndRecalculate"/>
+          <include name="testAddSingleItemAndVerifyCalculation"/>
+          <include name="afterMethod"/>
+        </methods>
+      </class> <!-- CartIntegrityTest -->
+    </classes>
+  </test> <!-- AutomationTesingOne(failed) -->
+</suite> <!-- Failed suite [Default Suite] -->

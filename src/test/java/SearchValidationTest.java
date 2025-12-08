@@ -100,6 +100,7 @@ public class SearchValidationTest {
         public void searchForProduct(String searchTerm) {
             // Find the search input, ensure it is clear, then enter the term
             WebElement inputField = wait.until(ExpectedConditions.visibilityOfElementLocated(searchInput));
+
             inputField.clear();
             inputField.sendKeys(searchTerm);
 
@@ -122,8 +123,12 @@ public class SearchValidationTest {
         }
 
         public void navigateToProductsPage() {
-            driver.findElement(allProductsLink).click();
+            By productsLink = By.cssSelector("a[href='/products']");
+            driver.findElement(productsLink).click();
+
             wait.until(ExpectedConditions.urlContains("/products"));
+            wait.until(ExpectedConditions.titleContains("Products"));
+            handleAdBlockersAndOverlays();
         }
     }
 
@@ -133,6 +138,8 @@ public class SearchValidationTest {
     public void testSuccessfulSearch() {
         SearchPage searchPage = new SearchPage();
         searchPage.navigateToHomePage();
+
+        searchPage.navigateToProductsPage();
 
         // Perform search
         searchPage.searchForProduct(KNOWN_PRODUCT_KEYWORD);
